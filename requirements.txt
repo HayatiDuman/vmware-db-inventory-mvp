@@ -1,0 +1,8 @@
+# vCenter / vcsim ile konuşmak için resmi VMware Python kütüphanesi
+pyvmomi>=8.0.3.0.1,<9.0.0
+
+# PostgreSQL veritabanına bağlanmak için (binary sürüm - ekstra derleyici istemez)
+psycopg[binary]>=3.2.0,<4.0.0
+
+# .env dosyasındaki ayarları Python'a yüklemek için
+python-dotenv>=1.0.1,<2.0.0

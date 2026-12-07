@@ -1,0 +1,38 @@
+# ==============================================================================
+# YOL 1 (DOCKER GEREKTİREN YOL): Hızlı İzole Lab Ortamı
+# İçindekiler:
+#   1) vcsim    -> Gerçek vCenter gibi davranan hafif simülatör (port 8989)
+#   2) postgres -> PostgreSQL 16 veritabanı (port 5432)
+#
+# Başlatma : docker compose up -d
+# Durdurma : docker compose stop
+# Sıfırlama: docker compose down -v   (TÜM LAB VERİSİNİ SİLER)
+# ==============================================================================
+services:
+  vcsim:
+    image: vmware/vcsim:latest
+    container_name: vc-lab-vcsim
+    # "-l :8989" konteyner dışından (bilgisayarınızdan) erişilebilmesi için gereklidir.
+    command: ["-l", ":8989", "-dc", "1", "-cluster", "1", "-host", "2", "-ds", "2", "-vm", "4", "-tls=true"]
+    ports:
+      - "8989:8989"
+    mem_limit: 256m
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: vc-lab-postgres
+    environment:
+      POSTGRES_DB: vcenter_lab
+      POSTGRES_USER: inventory_app
+      POSTGRES_PASSWORD: lab_parola_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_lab:/var/lib/postgresql/data
+      # Konteyner ilk kez açılırken tablolar ve örnek hedef otomatik oluşturulur:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_seed_targets.sql:/docker-entrypoint-initdb.d/02_seed_targets.sql:ro
+    mem_limit: 512m
+
+volumes:
+  pgdata_lab:
