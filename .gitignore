@@ -1,0 +1,26 @@
+# Python & sanal ortamlar
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Ortam sırları ve yerel yapılandırma (ASLA git'e commit edilmez!)
+.env
+.env.local
+.env.prod
+
+# Sertifika ve gizli anahtarlar
+certs/*.pem
+certs/*.crt
+certs/*.key
+!certs/.gitkeep
+
+# Loglar, geçici veriler ve geçici test/denetim betikleri
+*.log
+logs/
+pgdata/
+verify_*.py
+audit_*.py
